@@ -1,0 +1,18 @@
+image:
+  repository: dunglas/mercure
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+mercure:
+  debug: true
+  demo: true
+  publisherJwtSecret: MySecret
+  subscriberJwtSecret: MySecret
+  corsOrigins: "*"
+  publishOrigins: "*"
+  anonymous: true
+  subscriptions: true

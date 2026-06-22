@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-caddyfile
+data:
+  Caddyfile: |
+    {{- if .Values.mercure.debug }}
+    {
+        debug
+    }
+    {{- end }}
+
+    :80
+
+    log
+
+    route {
+        redir / /.well-known/mercure/ui/
+        encode gzip
+
+        mercure {
+            {{- if .Values.mercure.demo }}
+            demo
+            {{- end }}
+            publisher_jwt {{ .Values.mercure.publisherJwtSecret }}
+            subscriber_jwt {{ .Values.mercure.subscriberJwtSecret }}
+            cors_origins {{ .Values.mercure.corsOrigins }}
+            publish_origins {{ .Values.mercure.publishOrigins }}
+            {{- if .Values.mercure.anonymous }}
+            anonymous
+            {{- end }}
+            {{- if .Values.mercure.subscriptions }}
+            subscriptions
+            {{- end }}
+        }
+
+        respond "Not Found" 404
+    }
